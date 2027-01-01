@@ -37,3 +37,9 @@
 - 本版本与 `dsh-novel-writer` 工具名相同，启用时停用原版。
 - 依赖 DSH `>=0.4.0-rc.2 <0.5.0`。
 - 仍遵守 dsh-plugin-picker 的会话级 gate（gate ids 增加媒体版 id）。
+
+## 6. 关于 lib/client.js 与构建
+
+- `lib/client.js` 已预构建，并在末尾嵌入了「配图配视频」面板（原写作助手面板保留）。
+- 本分支的本地测试直接运行 `node test/picker-gate.test.mjs` 与 `node test/media.test.mjs`。
+- 不要运行上游的 `npm run build`：上游 `client/` 源码不包含新增的配图面板，重建会覆盖 `lib/client.js` 并丢失该面板。若需要修改前端，请直接编辑 `lib/client.js` 中 `__nwMediaPanelInstall` 相关片段或把面板迁移到源码后重新构建。
