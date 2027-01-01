@@ -14,7 +14,7 @@
 # entry (sidebar.footer.action). Hosts without those services (pre-0.2.0)
 # fall back to the old DOM-injection path automatically.
 - insert:
-    - id: novel-writer
-      name: 'dsh-novel-writer'
+    - id: novel-writer-media
+      name: 'dsh-novel-writer-media'
       config:
         root: ''
