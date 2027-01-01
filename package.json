@@ -1,7 +1,7 @@
 {
     "name": "dsh-novel-writer",
-    "version": "9.0.0-alpha.1",
-    "description": "小说写作助手插件（v9.0 正交 9 工具架构）：覆盖「开写取料 → 正文落盘/草稿镜像 → 一站式质检改稿与契约对账 → 跨章记忆检索 → 诊断运维」整条写作闭环。核心引擎采用单遍 TextFrame、Median + MAD 同书稳健自比（n < 5 显式回退）、无标签 512 维同书语义气质云与原著锚段召回，工作流收归 novel-writing 技能单一事实源（默认系统提示 0 token），MCP 工具 schema 压缩至 ~6.7 KB。附 stdio MCP 服务器与独立 Web UI / Antigravity 侧栏面板。",
+    "version": "9.0.0-alpha.1-picker-gate.1",
+    "description": "小说写作助手插件（v9.0 正交 9 工具架构）：覆盖「开写取料 → 正文落盘/草稿镜像 → 一站式质检改稿与契约对账 → 跨章记忆检索 → 诊断运维」整条写作闭环。核心引擎采用单遍 TextFrame、Median + MAD 同书稳健自比（n < 5 显式回退）、无标签 512 维同书语义气质云与原著锚段召回，工作流收归 novel-writing 技能单一事实源（默认系统提示 0 token），MCP 工具 schema 压缩至 ~6.7 KB。附 stdio MCP 服务器与独立 Web UI / Antigravity 侧栏面板。本版为 dsh-plugin-picker（插件组合）会话级开关兼容版，仅增加提示词 gate，不改变其余功能。",
     "mcpName": "io.github.siweina/dsh-novel-writer",
     "type": "module",
     "main": "lib/index.js",
@@ -70,11 +70,11 @@
     ],
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/siweina/dsh-novel-writer.git"
+        "url": "git+https://github.com/herlzimay-sudo/dsh-novel-writer.git"
     },
-    "homepage": "https://siweina.github.io/dsh-novel-writer/",
+    "homepage": "https://github.com/herlzimay-sudo/dsh-novel-writer",
     "bugs": {
-        "url": "https://github.com/siweina/dsh-novel-writer/issues"
+        "url": "https://github.com/herlzimay-sudo/dsh-novel-writer/issues"
     },
     "bin": {
         "dsh-novel-writer-mcp": "./mcp/server.mjs"
@@ -84,7 +84,23 @@
         "build:check": "node tools/build-client.mjs --check",
         "ui": "node lib/web-ui.js",
         "install:antigravity-ui": "node tools/install-antigravity-ui.mjs",
-        "test": "node test/run-tests.mjs",
-        "check": "npm run build:check && node tools/check-release.mjs && npm test"
-    }
+        "test": "node test/picker-gate.test.mjs",
+        "check": "npm run build:check && node tools/check-release.mjs && npm test",
+        "test:picker-gate": "node test/picker-gate.test.mjs"
+    },
+    "dshLocalPatch": {
+        "id": "picker-gate-1",
+        "upstream": "siweina/dsh-novel-writer@v9.0.0-alpha.1"
+    },
+    "author": "herlzimay-sudo (initial author)",
+    "contributors": [
+        {
+            "name": "herlzimay-sudo",
+            "url": "https://github.com/herlzimay-sudo"
+        },
+        {
+            "name": "siweina",
+            "url": "https://github.com/siweina"
+        }
+    ]
 }
