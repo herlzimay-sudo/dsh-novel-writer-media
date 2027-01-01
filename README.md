@@ -1,52 +1,63 @@
-# 📚 dsh-novel-writer — 给网文作者的本地写作工作台
+# 🎬 dsh-novel-writer-media — 写作助手 · 配图配视频版（兼容版）
 
-[English](./README.en.md) | 中文
+DeepSeek Harness 的 **dsh-novel-writer 写作助手配图配视频版本**。上游作者：[siweina](https://github.com/siweina)；本仓库初始作者：[herlzimay-sudo](https://github.com/herlzimay-sudo)，与 siweina 共同维护的兼容分支。以写作助手为主体，保留原有 9 个小说写作工具与侧边栏，并新增：
 
-[![npm version](https://img.shields.io/npm/v/dsh-novel-writer.svg?style=flat-square&color=blue)](https://www.npmjs.com/package/dsh-novel-writer)
-[![npm downloads](https://img.shields.io/npm/dm/dsh-novel-writer.svg?style=flat-square&color=green)](https://www.npmjs.com/package/dsh-novel-writer)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D22.13-339933.svg)](https://nodejs.org)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.1.1--rc.2-4b8bbe.svg)](https://github.com/deepseek-ai/deepseek-harness)
-[![GitHub stars](https://img.shields.io/github/stars/siweina/dsh-novel-writer.svg?style=flat-square&color=orange)](https://github.com/siweina/dsh-novel-writer/stargazers)
+- **配图 / 配视频**：`novel_media` 工具，可接本地 ComfyUI 或云端图像/视频生成 API，给文章配图直接存到 `novels/<书名>/<章节>-配图/`。
+- **固定风格提示词**：手动配置一套固定风格（正向前缀/负面词），激活后每次配图自动套用，并在系统提示里提醒 AI 遵守；类似词表。
+- **剧本写作**：`novel_script` 工具 + `novel-screenplay` 技能。用 `[mm:ss-mm:ss]` 时间戳和镜头调度（景别/机位/运镜/人物/画面/台词/音效/视频提示词）写剧本，时间戳即视频时长；支持逐镜 `render` 生成视频。
+- **侧边栏**：原有「写作助手」按钮保留，另加“配图配视频”按钮，用于管理本地/云端平台、模型切换、固定风格与本地自定义工作流。
 
-**v9.0 架构：9 个正交领域工具，贯通「动笔前取材料 → 正文写入 → 量化自检 → 改稿审计 → 跨章维护 → 诊断清理」完整创作闭环。**
-随包附带 24 MB 中文语义模型（`bge-small-zh-v1.5`，WASM 本地推理）——**零 API 费用、正文不出本机、只测算与引导而不代写**。
-面向 **DeepSeek Harness（DSH）**，亦支持内置 **stdio MCP 服务器**、**`--ui` 独立 Web UI** 与 **Antigravity 侧边辅栏插件**。
+## 安装
 
-[官网](https://siweina.github.io/dsh-novel-writer/) · [技术文档（9 个工具）](https://siweina.github.io/dsh-novel-writer/tools/) · [核心能力](#核心能力) · [安装与快速上手](#安装与快速上手) · [v8.4→v9.0 迁移](#v84--v90-工具迁移对照22--9) · [MCP 服务器](#mcp-服务器非-dsh-用户) · [架构地图](ARCHITECTURE.md) · [更新日志](./CHANGELOG.md)
+```powershell
+dsh plugin --profile desktop add github:herlzimay-sudo/dsh-novel-writer-media#main
+```
 
-> **模块地图与构建边界**：仓库模块划分与构建边界见 [`ARCHITECTURE.md`](ARCHITECTURE.md)；前端产物 `lib/client.js` 由 `client/` 源码构建生成（`npm run build`）。
+本地开发：
+
+```powershell
+dsh plugin --profile desktop add link:D:\修复用工作区\dsh-novel-writer-media
+```
+
+> 本版本与原版 `dsh-novel-writer` 的工具名相同（`novel_*`）；启用本版本时请停用原版写作助手，避免工具重名。
+
+## 新增工具
+
+| 工具 | 作用 |
+| --- | --- |
+| `novel_media` | 配图/配视频、固定风格提示词、本地与云端平台配置与模型切换（详见 `MEDIA-COMPAT.md`）。 |
+| `novel_script` | 剧本指南/列表/读取/保存/分镜解析/删除/逐镜渲染视频。 |
+
+### `novel_media` 常用动作
+
+- `illustrate`：`{ book, chapter, prompt, name?, styleId?, provider? }` → 默认保存到 `<书目录>/<章节>-配图/`，可把第一张图命名为 `name.png`。
+- `generate_image` / `generate_video`：通用生成。
+- `styles` / `style_add` / `style_update` / `style_delete` / `style_use`：管理固定风格提示词集。
+- `status` / `local_refresh` / `local_save` / `provider_*` / `default_set` / `workflow_*`：管理本地 ComfyUI 与云端平台。
+
+### `novel_script` 剧本格式
+
+```
+[00:00-00:05] 镜头 1 | 景别: 特写 | 机位: 平视 | 运镜: 缓推 | 人物: 角色A
+画面：这一镜具体拍到什么（主体、动作、环境、光线）
+台词：角色A：「……」（可省略）
+音效：环境声/配乐（可省略）
+视频提示词：给视频模型的提示词（可省略）
+```
+
+- 每镜必须由 `[mm:ss-mm:ss]`（或 `hh:mm:ss` 形式）开头；相邻镜头需首尾相接，时间差即视频时长。
+- 保存路径：`.novel-writer/scripts/<书名>/<剧本名>.md`；工具会校验重叠/倒序/总时长。
+- `novel_script({ action: "render", book, name, shot: 1 })` 或 `all:true` 逐镜生成视频（需先在“配图配视频”面板或 `novel_media` 配好视频后端）。
+
+## 作者与来源
+
+- 初始作者：[herlzimay-sudo](https://github.com/herlzimay-sudo)
+- 上游 / 共同作者：[siweina](https://github.com/siweina)
+- 上游仓库：[siweina/dsh-novel-writer](https://github.com/siweina/dsh-novel-writer)；本仓库是同源兼容分支，保留上游全部写作功能，并包含 `dsh-plugin-picker` 会话开关兼容修复。
+- 媒体引擎说明见 [MEDIA-COMPAT.md](./MEDIA-COMPAT.md)；配图视频引擎与纯净版 `dsh-media-studio` 共用同一份实现。
 
 ---
 
----
-
-## 兼容版说明（dsh-plugin-picker 兼容层，基于 v9.0.0-alpha.1）
-
-> **本仓库是 `dsh-novel-writer` 的 `dsh-plugin-picker`（插件组合）兼容版。**
-> 只增加会话级提示词开关兼容层，其余功能与上游 `v9.0.0-alpha.1` 一致。
-
-- **初始作者**：[herlzimay-sudo](https://github.com/herlzimay-sudo)
-- **共同完成**：herlzimay-sudo 与 [siweina](https://github.com/siweina)
-- **同源仓库**：[siweina/dsh-novel-writer](https://github.com/siweina/dsh-novel-writer) 与本仓库是同一个插件的两个仓库，内容同源一致；本仓库仅额外包含下述兼容层。
-- **本分支**：`picker-gate`（基于 `v9.0-dev` / `v9.0.0-alpha.1`）。
-
-### 这个兼容版解决什么
-
-`dsh-plugin-picker`（插件组合）会在输入框旁显示「插件：已开 n/N」，并按会话隐藏未勾选插件的工具与技能目录。原版 `dsh-novel-writer` 的三段系统提示（`novel-writing`、`:raw-writing`、`:chat-writing`）不查询 picker 的会话 gate，所以即使显示「已开 0/10」，仍会把「非净化模式」等上下文强制注入每个新会话。
-
-本版在 `lib/index.js` 接入 `dsh-plugin-picker.gate.v1` 契约：
-
-- 本会话**勾选**「小说写作助手」：三段提示照常注入（仍受插件自身 `features.rawWriting` / `chatWriting` 开关约束）；
-- 本会话**未勾选**：三段提示返回空串，DSH 撤回此前注入的内容；
-- gate 损坏、抛错或没有会话身份：按未开启处理（fail closed）；
-- 没有安装 `dsh-plugin-picker`：保持原版行为不变。
-
-详细说明与验证步骤见 [COMPATIBILITY.md](./COMPATIBILITY.md)。本分支完整源码在仓库中，可直接按兼容说明的安装步骤使用；npm 上的 `dsh-novel-writer` 是上游包，不含本兼容层。
-
-![插件组合兼容版聊天截图](./docs/screenshots/compat-chat.png)
-
----
 ## 核心能力
 
 - **9 工具 schema 压半（约 6.7 KB）**：22 个细碎入口收敛为 9 个正交领域工具，用 `action` / `mode` / `section` 分发；工具名更少、描述更短，客户端每轮加载的 schema 与选择成本显著下降。
