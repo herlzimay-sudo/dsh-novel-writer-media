@@ -1,6 +1,8 @@
 # dsh-plugin-picker（插件组合）兼容说明
 
-适用版本：`dsh-novel-writer@9.0.0-alpha.1-picker-gate.1`（基于上游 `v9.0.0-alpha.1`）
+适用分支：`picker-gate`（基于上游 `v9.0.0-alpha.1` / `v9.0-dev`）
+
+本兼容层不改变 `package.json` 的版本号（仍为 `9.0.0-alpha.1`），仅以分支 / PR 标识。
 
 ## 作者与同源声明
 
@@ -38,19 +40,15 @@ node test/picker-gate.test.mjs
 
 测试覆盖：未装 picker 保持原行为、未勾选返回空、勾选恢复、gate 抛错关闭、契约版本不符关闭、无会话身份关闭。
 
-## 安装（本仓库以 Release 压缩包分发）
+## 安装
 
-本仓库的根目录只放说明、截图与发布压缩包，完整源码在压缩包内。npm 上的 `dsh-novel-writer` 是上游包，不含本兼容层。
+本分支完整源码在仓库根目录，可直接用 DSH 安装：
 
-1. 下载本仓库 Release 中的 `dsh-novel-writer-v9.0.0-alpha.1-picker-gate.1.zip`，解压到任意目录（例如 `D:\dsh-novel-writer`）。
-2. 在解压目录执行 `pnpm install`，安装 `@huggingface/tokenizers`、`onnxruntime-web` 等运行时依赖。
-3. 在 DSH profile 的 `package.json` 中把 `dsh-novel-writer` 依赖设为 `link:<解压目录>`（或使用 `dsh plugin add file:<解压目录>`），然后重新安装/重启 DSH。
-
-例如 profile `package.json`：
-
-```json
-"dependencies": { "dsh-novel-writer": "link:D:/dsh-novel-writer" }
+```sh
+dsh plugin add github:herlzimay-sudo/dsh-novel-writer#picker-gate
 ```
+
+合并进上游后，按上游仓库的安装方式使用即可。npm 上的 `dsh-novel-writer` 是上游包，不含本兼容层。
 
 ## 回退
 
