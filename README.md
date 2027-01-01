@@ -21,7 +21,7 @@
 
 ---
 
-## 兼容版说明（v9.0.0-alpha.1-picker-gate.1）
+## 兼容版说明（dsh-plugin-picker 兼容层，基于 v9.0.0-alpha.1）
 
 > **本仓库是 `dsh-novel-writer` 的 `dsh-plugin-picker`（插件组合）兼容版。**
 > 只增加会话级提示词开关兼容层，其余功能与上游 `v9.0.0-alpha.1` 一致。
@@ -29,6 +29,7 @@
 - **初始作者**：[herlzimay-sudo](https://github.com/herlzimay-sudo)
 - **共同完成**：herlzimay-sudo 与 [siweina](https://github.com/siweina)
 - **同源仓库**：[siweina/dsh-novel-writer](https://github.com/siweina/dsh-novel-writer) 与本仓库是同一个插件的两个仓库，内容同源一致；本仓库仅额外包含下述兼容层。
+- **本分支**：`picker-gate`（基于 `v9.0-dev` / `v9.0.0-alpha.1`）。
 
 ### 这个兼容版解决什么
 
@@ -41,7 +42,7 @@
 - gate 损坏、抛错或没有会话身份：按未开启处理（fail closed）；
 - 没有安装 `dsh-plugin-picker`：保持原版行为不变。
 
-详细说明、验证步骤与回退方式见 [COMPATIBILITY.md](./COMPATIBILITY.md)。本仓库以 Release 压缩包分发（完整源码在 zip 内）；npm 上的 `dsh-novel-writer` 是上游包，不含本兼容层。
+详细说明与验证步骤见 [COMPATIBILITY.md](./COMPATIBILITY.md)。本分支完整源码在仓库中，可直接按兼容说明的安装步骤使用；npm 上的 `dsh-novel-writer` 是上游包，不含本兼容层。
 
 ![插件组合兼容版聊天截图](./docs/screenshots/compat-chat.png)
 
