@@ -41,10 +41,6 @@
     "peerDependencies": {
         "react": "^18.2.0"
     },
-    "dependencies": {
-        "@huggingface/tokenizers": "^0.1.0",
-        "onnxruntime-web": "^1.24.3"
-    },
     "license": "MIT",
     "engines": {
         "node": ">=22.13"
@@ -85,12 +81,7 @@
         "dsh-novel-writer-mcp": "./mcp/server.mjs"
     },
     "scripts": {
-        "build": "node tools/build-client.mjs",
-        "build:check": "node tools/build-client.mjs --check",
-        "ui": "node lib/web-ui.js",
-        "install:antigravity-ui": "node tools/install-antigravity-ui.mjs",
         "test": "node test/picker-gate.test.mjs && node test/media.test.mjs",
-        "check": "npm run build:check && node tools/check-release.mjs && npm test",
         "test:picker-gate": "node test/picker-gate.test.mjs",
         "test:media": "node test/media.test.mjs"
     },
@@ -108,5 +99,9 @@
             "name": "siweina",
             "url": "https://github.com/siweina"
         }
-    ]
+    ],
+    "dependencies": {
+        "@huggingface/tokenizers": "^0.1.0",
+        "onnxruntime-web": "^1.24.3"
+    }
 }
