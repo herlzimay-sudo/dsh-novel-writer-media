@@ -10,7 +10,7 @@ DeepSeek Harness 的 **dsh-novel-writer 写作助手配图配视频版本**。�
 ## 安装
 
 ```powershell
-dsh plugin --profile desktop add github:herlzimay-sudo/dsh-novel-writer-media#main
+dsh plugin --profile desktop add github:herlzimay-sudo/dsh-novel-writer-media#media
 ```
 
 本地开发：
