@@ -19,6 +19,33 @@
 
 ---
 
+---
+
+## 兼容版说明（v9.0.0-alpha.1-picker-gate.1）
+
+> **本仓库是 `dsh-novel-writer` 的 `dsh-plugin-picker`（插件组合）兼容版。**
+> 只增加会话级提示词开关兼容层，其余功能与上游 `v9.0.0-alpha.1` 一致。
+
+- **初始作者**：[herlzimay-sudo](https://github.com/herlzimay-sudo)
+- **共同完成**：herlzimay-sudo 与 [siweina](https://github.com/siweina)
+- **同源仓库**：[siweina/dsh-novel-writer](https://github.com/siweina/dsh-novel-writer) 与本仓库是同一个插件的两个仓库，内容同源一致；本仓库仅额外包含下述兼容层。
+
+### 这个兼容版解决什么
+
+`dsh-plugin-picker`（插件组合）会在输入框旁显示「插件：已开 n/N」，并按会话隐藏未勾选插件的工具与技能目录。原版 `dsh-novel-writer` 的三段系统提示（`novel-writing`、`:raw-writing`、`:chat-writing`）不查询 picker 的会话 gate，所以即使显示「已开 0/10」，仍会把「非净化模式」等上下文强制注入每个新会话。
+
+本版在 `lib/index.js` 接入 `dsh-plugin-picker.gate.v1` 契约：
+
+- 本会话**勾选**「小说写作助手」：三段提示照常注入（仍受插件自身 `features.rawWriting` / `chatWriting` 开关约束）；
+- 本会话**未勾选**：三段提示返回空串，DSH 撤回此前注入的内容；
+- gate 损坏、抛错或没有会话身份：按未开启处理（fail closed）；
+- 没有安装 `dsh-plugin-picker`：保持原版行为不变。
+
+详细说明、验证步骤与回退方式见 [COMPATIBILITY.md](./COMPATIBILITY.md)。本仓库以 Release 压缩包分发（完整源码在 zip 内）；npm 上的 `dsh-novel-writer` 是上游包，不含本兼容层。
+
+![插件组合兼容版聊天截图](./docs/screenshots/compat-chat.png)
+
+---
 ## 核心能力
 
 - **9 工具 schema 压半（约 6.7 KB）**：22 个细碎入口收敛为 9 个正交领域工具，用 `action` / `mode` / `section` 分发；工具名更少、描述更短，客户端每轮加载的 schema 与选择成本显著下降。
