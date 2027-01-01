@@ -50,7 +50,7 @@ assert.ok(base.text(context).startsWith(FALLBACK_PROMPT_HINT));
 let seen = null;
 globalThis[KEY] = { version: 1, isPluginEnabled(ids, ctx) { seen = { ids, ctx }; return false; } };
 for (const s of [base, raw, chat]) assert.equal(s.text(context), "");
-assert.deepEqual([...seen.ids], ["dsh-novel-writer", "novel-writer"]);
+assert.deepEqual([...seen.ids], ["dsh-novel-writer", "novel-writer", "dsh-novel-writer-media", "novel-writer-media"]);
 assert.equal(seen.ctx, context);
 
 // 3) picker 已勾选：恢复注入
